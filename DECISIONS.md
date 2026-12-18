@@ -196,12 +196,12 @@ Append-only. If a decision changes, add a new ADR and mark the old one `Supersed
 
 **Options considered**:
 - **Agent's findings first, user discusses them**: quickest, and the user sees everything the agent found / the user anchors on the agent's view, so the review becomes agreeing with it
-- **User's read first, then pseudocode, checks and high-risk lines, agent's own concerns last**: the user's own model is tested, and a gap between their expectation and the pseudocode shows a misunderstanding or a bug / one more exchange per review
+- **User's read first, then pseudocode, checks and risk list, agent's own concerns last**: the user's own model is tested, and a gap between their expectation and the pseudocode shows a misunderstanding or a bug / one more exchange per review
 - **User reviews alone, agent only prepares material**: the user's view is fully independent / loses the agent's coverage of bugs the user doesn't spot
 
-**Decision**: The second option. The agent prepares pseudocode, behavioural checks and the high-risk lines (chosen by the failure each could cause and its impact, not capped by count), and asks what the user expects before showing any of it. Its own concerns come last, each with a concrete failure.
+**Decision**: The second option. The agent prepares pseudocode, behavioural checks and a risk list in three tiers (high, medium, low, by the failure each line could cause and its impact, not capped by count), and asks what the user expects before showing any of it. Its own concerns come last, each with a concrete failure.
 
-**Consequences**: Reviews take one more turn and need the user present; `/code-review` remains for when they don't. The user never reads the full diff, so bugs outside the high-risk lines rely on the checks. Revisit if bugs keep turning up in lines that weren't on the risk list.
+**Consequences**: Reviews take one more turn and need the user present; `/code-review` remains for when they don't. The user never reads the full diff, so bugs outside the risk list rely on the checks. Revisit if bugs keep turning up in lines that weren't on the risk list.
 
 **In one line**: The user says what they expect before seeing the agent's view, so the review tests their understanding rather than their agreement; we'd change it if the risk list keeps missing the lines where bugs are.
 
@@ -213,10 +213,10 @@ Append-only. If a decision changes, add a new ADR and mark the old one `Supersed
 
 **Options considered**:
 - **Before `/polish`**: review fixes land before the readability pass, so nothing is polished twice / the user reviews the least readable version of the code
-- **After `/polish`**: the user reviews the readable, final version, and `/polish` has already checked that behaviour didn't change / fixes from the review come after the polish, so each fix is its own commit and its own `/check-done`
+- **After `/polish`**: the user reviews the readable, final version, and `/polish` has already checked that behaviour didn't change / fixes from the review come after the polish, so each fix is its own commit
 
 **Decision**: After `/polish`. The order is build, `/check-done`, `/polish`, `/co-review`, `/walkthrough`.
 
-**Consequences**: Review time goes into the code as it will stay. Fixes requested in review are small commits after the polish. Revisit if reviews regularly ask for large changes, since a second polish would then be needed.
+**Consequences**: Review time goes into the code as it will stay. Fixes requested in review are refinements: their own commit, with the behavioural checks rerun but no second `/check-done` or `/polish`; a fix that changes the pseudocode gets a fresh `/co-review`. Revisit if reviews regularly ask for large changes, since a second polish would then be needed.
 
 **In one line**: The user reviews the readable version, because a first draft is hard to review; we'd move it earlier if reviews kept forcing large rewrites.

@@ -132,7 +132,7 @@ This gives you ten `/commands` that automate the most common framework tasks, pl
 | `/sync-flow` | Event-driven projects only: adds a SYNC-NNN entry to `SYNCHRONIZATIONS.md` |
 | `/changelog-gen` | Parses recent commits and drafts `CHANGELOG.md` entries |
 | `/doc-health` | Scans all docs for broken links, stale dates, missing sections, leftover placeholders |
-| `/co-review` | Reviews a change with you leading: you say what you expect first, then go through its pseudocode, behavioural checks and high-risk lines; the agent raises what you missed last |
+| `/co-review` | Reviews a change with you leading: you say what you expect first, then go through its pseudocode, behavioural checks and a risk list in three tiers; the agent raises what you missed last |
 | `/polish` | Readability pass on a milestone's code (or, with `prose`, its docs and notebook text) by a fresh subagent, then checks nothing was lost |
 | `/walkthrough` | Writes `docs/code_walkthrough_m[N].md` so you can explain a milestone's code without reading it first |
 | `/teach` | Not a framework command: teaches you a topic over several sessions, keeping `MISSION.md`, `GLOSSARY.md` and learning records in the current directory. Run it in its own folder, such as a `learning/` subfolder of your project, not the project root |
