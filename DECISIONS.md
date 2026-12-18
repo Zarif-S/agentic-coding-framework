@@ -187,3 +187,53 @@ Append-only. If a decision changes, add a new ADR and mark the old one `Supersed
 **Consequences**: Workspaces created earlier have an `LR` column; their entries remain valid as Evidence. A poor recall on a concept with no learning record now creates one. Revisit if one-line evidence notes turn out too vague to judge recall against.
 
 **In one line**: Admitting a term to the glossary already requires proof of understanding, so that proof goes in the review row instead of a duplicate learning record.
+
+### ADR-013: /co-review asks for the user's read before showing the agent's
+
+**Date**: 2026-12-18 · **Status**: Accepted
+
+**Context**: Users who have the agent write their code still need to review it, both to catch errors and to keep understanding what they ship. `/code-review` has the agent review alone, so the user only approves. A review where the user takes part needs an order: who looks first.
+
+**Options considered**:
+- **Agent's findings first, user discusses them**: quickest, and the user sees everything the agent found / the user anchors on the agent's view, so the review becomes agreeing with it
+- **User's read first, then pseudocode, checks and risk list, agent's own concerns last**: the user's own model is tested, and a gap between their expectation and the pseudocode shows a misunderstanding or a bug / one more exchange per review
+- **User reviews alone, agent only prepares material**: the user's view is fully independent / loses the agent's coverage of bugs the user doesn't spot
+
+**Decision**: The second option. The agent prepares pseudocode, behavioural checks and a risk list in three tiers (high, medium, low, by the failure each line could cause and its impact, not capped by count), and asks what the user expects before showing any of it. Its own concerns come last, each with a concrete failure.
+
+**Consequences**: Reviews take one more turn and need the user present; `/code-review` remains for when they don't. The user never reads the full diff, so bugs outside the risk list rely on the checks. Revisit if bugs keep turning up in lines that weren't on the risk list.
+
+**In one line**: The user says what they expect before seeing the agent's view, so the review tests their understanding rather than their agreement; we'd change it if the risk list keeps missing the lines where bugs are.
+
+### ADR-014: /co-review runs after /polish, not before
+
+**Date**: 2026-12-18 · **Status**: Accepted
+
+**Context**: Each milestone runs `/check-done`, `/polish` and `/walkthrough`. `/co-review` needs a place in that sequence. A first draft of agent-written code is often hard to follow, which makes it slow to review.
+
+**Options considered**:
+- **Before `/polish`**: review fixes land before the readability pass, so nothing is polished twice / the user reviews the least readable version of the code
+- **After `/polish`**: the user reviews the readable, final version, and `/polish` has already checked that behaviour didn't change / fixes from the review come after the polish, so each fix is its own commit
+
+**Decision**: After `/polish`. The order is build, `/check-done`, `/polish`, `/co-review`, `/walkthrough`.
+
+**Consequences**: Review time goes into the code as it will stay. Fixes requested in review are refinements: their own commit, with the behavioural checks rerun but no second `/check-done` or `/polish`; a fix that changes the pseudocode gets a fresh `/co-review`. Revisit if reviews regularly ask for large changes, since a second polish would then be needed.
+
+**In one line**: The user reviews the readable version, because a first draft is hard to review; we'd move it earlier if reviews kept forcing large rewrites.
+
+### ADR-015: Each must-not-break rule is paired with the check that proves it (under review)
+
+**Date**: 2026-12-18 · **Status**: Under review
+
+**Context**: `/co-review` runs "behavioural checks", but nothing said where they live, so each review would have to find or rebuild them. A must-not-break rule with no check relies on someone noticing a silent failure.
+
+**Options considered**:
+- **Checks found per review**: nothing to maintain / inconsistent between reviews, and uncovered rules stay invisible
+- **Each rule in CLAUDE.md paired with its check**: one place to look, and a rule without a check shows as a gap / CLAUDE.md loads every session, so it grows by a line or two per rule
+- **Checks live in code (tests or assertions); CLAUDE.md names the rule and where its check is**: scales to large projects / small one-file projects have no test suite to put them in
+
+**Decision**: The second option for now: the template's "The system" section pairs each rule with a check, and `/co-review` starts from those pairs. Marked under review because the best long-term form may differ between small and large projects.
+
+**Consequences**: Reviews run the same checks from one place, and rules without checks are flagged. CLAUDE.md gets longer as rules accumulate. Decide after the first projects use it (the rl-from-scratch M3 is the first): keep it, switch to the third option, or choose by project size.
+
+**In one line**: For now every rule that must not break sits next to the check that proves it; we're watching whether that stays manageable in larger projects, where the checks may belong in code.
