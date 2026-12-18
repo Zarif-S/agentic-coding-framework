@@ -220,3 +220,20 @@ Append-only. If a decision changes, add a new ADR and mark the old one `Supersed
 **Consequences**: Review time goes into the code as it will stay. Fixes requested in review are refinements: their own commit, with the behavioural checks rerun but no second `/check-done` or `/polish`; a fix that changes the pseudocode gets a fresh `/co-review`. Revisit if reviews regularly ask for large changes, since a second polish would then be needed.
 
 **In one line**: The user reviews the readable version, because a first draft is hard to review; we'd move it earlier if reviews kept forcing large rewrites.
+
+### ADR-015: Each must-not-break rule is paired with the check that proves it (under review)
+
+**Date**: 2026-12-18 · **Status**: Under review
+
+**Context**: `/co-review` runs "behavioural checks", but nothing said where they live, so each review would have to find or rebuild them. A must-not-break rule with no check relies on someone noticing a silent failure.
+
+**Options considered**:
+- **Checks found per review**: nothing to maintain / inconsistent between reviews, and uncovered rules stay invisible
+- **Each rule in CLAUDE.md paired with its check**: one place to look, and a rule without a check shows as a gap / CLAUDE.md loads every session, so it grows by a line or two per rule
+- **Checks live in code (tests or assertions); CLAUDE.md names the rule and where its check is**: scales to large projects / small one-file projects have no test suite to put them in
+
+**Decision**: The second option for now: the template's "The system" section pairs each rule with a check, and `/co-review` starts from those pairs. Marked under review because the best long-term form may differ between small and large projects.
+
+**Consequences**: Reviews run the same checks from one place, and rules without checks are flagged. CLAUDE.md gets longer as rules accumulate. Decide after the first projects use it (the rl-from-scratch M3 is the first): keep it, switch to the third option, or choose by project size.
+
+**In one line**: For now every rule that must not break sits next to the check that proves it; we're watching whether that stays manageable in larger projects, where the checks may belong in code.

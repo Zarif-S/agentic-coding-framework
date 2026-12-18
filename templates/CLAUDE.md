@@ -31,8 +31,11 @@
 [input] → [step] → [step] → [output]
 ```
 
-**Must not break**:
+**Must not break** (each rule with the check that would fail if it broke):
 - [e.g. Scalers and encoders are fitted on training data only.]
+  **Check**: [e.g. an assertion that the scaler's fitted row count equals the training set's]
+
+<!-- Pairing rules with checks is under review: it may move into code for larger projects. See ADR-015 in https://github.com/Zarif-S/agentic-coding-framework/blob/main/DECISIONS.md -->
 
 ---
 

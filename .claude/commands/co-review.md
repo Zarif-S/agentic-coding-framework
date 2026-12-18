@@ -10,7 +10,7 @@ Argument (optional): the files, commit or commit range to review. Default: uncom
 
 2. **Prepare, but don't show yet** — Work out three things, and keep them back until step 4:
    - **Pseudocode** of what the change does, at the level of the method rather than the syntax. One line per step, using the project's glossary terms if it has one.
-   - **Behavioural checks**: run the ones that exist (tests, the main script, logged diagnostics) and save their output. Propose a check for any must-not-break rule the change touches that nothing yet checks.
+   - **Behavioural checks**: start from the checks paired with the must-not-break rules in `CLAUDE.md`, then any other tests, the main script and logged diagnostics. Run them and save their output. A rule the change touches with no paired check is listed as not covered, and you propose one. (Pairing rules with checks is under review: ADR-015.)
    - **Risk list**: the lines that could cause a failure, sorted into three tiers by risk and impact, not by count. Every line on the list names the failure it could cause and what that failure would affect; a line you can't name a failure for doesn't belong.
      - **High**: a silent failure (the code still runs, and the result is wrong) with a large impact. Start from the must-not-break rules, then add any line that reshapes, masks, detaches, indexes or broadcasts.
      - **Medium**: a failure that is silent but small, or large but would show up loudly (a crash, an obviously wrong plot).
