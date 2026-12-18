@@ -121,7 +121,7 @@ If you use Claude Code, copy the included skills into your project:
 cp -r agentic-coding-framework/.claude your-project/
 ```
 
-This gives you nine `/commands` that automate the most common framework tasks, plus `/teach`:
+This gives you ten `/commands` that automate the most common framework tasks, plus `/teach`:
 
 | Command | What it does |
 |-------|-------------|
@@ -132,6 +132,7 @@ This gives you nine `/commands` that automate the most common framework tasks, p
 | `/sync-flow` | Event-driven projects only: adds a SYNC-NNN entry to `SYNCHRONIZATIONS.md` |
 | `/changelog-gen` | Parses recent commits and drafts `CHANGELOG.md` entries |
 | `/doc-health` | Scans all docs for broken links, stale dates, missing sections, leftover placeholders |
+| `/co-review` | Reviews a change with you leading: you say what you expect first, then go through its pseudocode, behavioural checks and high-risk lines; the agent raises what you missed last |
 | `/polish` | Readability pass on a milestone's code (or, with `prose`, its docs and notebook text) by a fresh subagent, then checks nothing was lost |
 | `/walkthrough` | Writes `docs/code_walkthrough_m[N].md` so you can explain a milestone's code without reading it first |
 | `/teach` | Not a framework command: teaches you a topic over several sessions, keeping `MISSION.md`, `GLOSSARY.md` and learning records in the current directory. Run it in its own folder, such as a `learning/` subfolder of your project, not the project root |
@@ -149,7 +150,8 @@ flowchart TD
         plan["/plan-feature"] --> approve["Agent states the plan; you approve"]
         approve --> build["Build"]
         build --> done["/check-done"]
-        done --> polish["/polish"]
+        done --> coreview["/co-review"]
+        coreview --> polish["/polish"]
         polish --> walk["/walkthrough"]
     end
 
@@ -201,7 +203,7 @@ Review it. Getting it wrong here is a five-minute fix; getting it wrong in code 
 
 **2. Work one milestone at a time**
 
-Plan, approve, build, then `/check-done` and `/polish`. One milestone per session keeps each task small enough to check.
+Plan, approve, build, then `/check-done`, `/co-review` and `/polish`. One milestone per session keeps each task small enough to check.
 
 **3. Add a module CLAUDE.md when a module needs its own rules**
 
@@ -408,7 +410,7 @@ This framework is designed to evolve. Potential enhancements being considered:
 
 ### 5. Claude Skills Integration ✅
 
-**Shipped**: Nine Claude Code commands (plus `/teach`) are included in `.claude/commands/` and ready to copy into any project. See the table in [Quick Start step 3](#3-copy-the-claude-skills-optional).
+**Shipped**: Ten Claude Code commands (plus `/teach`) are included in `.claude/commands/` and ready to copy into any project. See the table in [Quick Start step 3](#3-copy-the-claude-skills-optional).
 
 **Value**: Each command enforces framework conventions automatically: decisions land in DECISIONS.md, module rules stay short, and work gets checked against the Definition of Done before it's called finished.
 

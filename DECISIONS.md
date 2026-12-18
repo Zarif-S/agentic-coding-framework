@@ -187,3 +187,20 @@ Append-only. If a decision changes, add a new ADR and mark the old one `Supersed
 **Consequences**: Workspaces created earlier have an `LR` column; their entries remain valid as Evidence. A poor recall on a concept with no learning record now creates one. Revisit if one-line evidence notes turn out too vague to judge recall against.
 
 **In one line**: Admitting a term to the glossary already requires proof of understanding, so that proof goes in the review row instead of a duplicate learning record.
+
+### ADR-013: /co-review asks for the user's read before showing the agent's
+
+**Date**: 2026-12-18 · **Status**: Accepted
+
+**Context**: Users who have the agent write their code still need to review it, both to catch errors and to keep understanding what they ship. `/code-review` has the agent review alone, so the user only approves. A review where the user takes part needs an order: who looks first.
+
+**Options considered**:
+- **Agent's findings first, user discusses them**: quickest, and the user sees everything the agent found / the user anchors on the agent's view, so the review becomes agreeing with it
+- **User's read first, then pseudocode, checks and high-risk lines, agent's own concerns last**: the user's own model is tested, and a gap between their expectation and the pseudocode shows a misunderstanding or a bug / one more exchange per review
+- **User reviews alone, agent only prepares material**: the user's view is fully independent / loses the agent's coverage of bugs the user doesn't spot
+
+**Decision**: The second option. The agent prepares pseudocode, behavioural checks and up to about five high-risk lines, and asks what the user expects before showing any of it. Its own concerns come last, each with a concrete failure.
+
+**Consequences**: Reviews take one more turn and need the user present; `/code-review` remains for when they don't. The user never reads the full diff, so bugs outside the high-risk lines rely on the checks. Revisit if bugs keep turning up in lines that weren't on the risk list.
+
+**In one line**: The user says what they expect before seeing the agent's view, so the review tests their understanding rather than their agreement; we'd change it if the risk list keeps missing the lines where bugs are.

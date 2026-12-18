@@ -119,7 +119,7 @@ Describe the first thing you want to build. The skill will:
 
 ## 6. Implement
 
-For anything non-trivial, start in plan mode (Shift+Tab) or ask Claude to state its assumptions first. Work one milestone at a time: plan, approve, build, then `/check-done` and `/polish`. Keep each prompt to one milestone:
+For anything non-trivial, start in plan mode (Shift+Tab) or ask Claude to state its assumptions first. Work one milestone at a time: plan, approve, build, then `/check-done`, `/co-review` and `/polish`. Keep each prompt to one milestone:
 
 > "Implement M2 from PROJECT_PLAN.md. Follow 'The system' in CLAUDE.md and any module CLAUDE.md you touch. Write tests for the rules that must not break."
 
@@ -133,6 +133,7 @@ When you and Claude choose between alternatives along the way, Claude records it
 |------|-----|
 | Chose between alternatives | `/decision` |
 | Before calling a task done | `/check-done` |
+| Reviewing code the agent wrote | `/co-review` |
 | Agent made the same mistake twice | Add to `LESSONS_LEARNED.md` and a rule to CLAUDE.md Conventions |
 | Before a release or at end of sprint | `/changelog-gen` |
 | Before sharing or submitting the project | Clone it into a fresh folder, install from scratch, and run the tests and main command end to end. Timing bugs and missing files show up here, not in your working copy. |
