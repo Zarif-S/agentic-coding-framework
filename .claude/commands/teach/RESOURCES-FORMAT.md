@@ -31,21 +31,5 @@
 - **Prune ruthlessly.** A resource that turned out to be wrong, shallow, or off-mission should be removed, not buried. Better five sharp sources than thirty mediocre ones.
 - **Record community preferences.** If the user has opted out of joining communities, note it here so future sessions don't keep proposing them.
 - **Verify before adding.** Do not guess URLs or assume a resource exists. Fetch and confirm each link before writing it here.
+- **Fill it before teaching.** In the first session, populate this file before any new material is taught. Teaching cites entries here; a claim with no entry is unverified.
 
-## QSAR / Cheminformatics Bootstrap
-
-For QSAR or cheminformatics topics, the following are the canonical starting points. Gather and verify URLs before adding — do not fabricate links.
-
-**Knowledge — find and verify:**
-- RDKit official documentation — primary reference for all RDKit usage
-- DeepChem documentation and tutorials — ML on molecular data
-- ChEMBL database docs — bioactivity data source and query API
-- MoleculeNet benchmark paper (Wu et al., 2018) — standard benchmark datasets and baselines
-- Tropsha et al. QSAR best practices paper — model validation and applicability domain
-- Hansch & Leo (or equivalent foundational text) — classical QSAR theory
-- An applicability domain review (e.g. Sheridan, Netzeva, or equivalent peer-reviewed source)
-
-**Wisdom — find and verify:**
-- RDKit mailing list or GitHub Discussions
-- r/cheminformatics (assess moderation quality before adding)
-- Any active Slack/Discord for open-source cheminformatics communities

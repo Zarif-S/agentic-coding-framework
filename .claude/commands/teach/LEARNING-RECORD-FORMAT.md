@@ -34,7 +34,8 @@ Write one when any of these is true:
 2. **The user disclosed prior knowledge** — "I already know X." Record it so future sessions don't re-teach it. Also record the _depth_ claimed.
 3. **A misconception was corrected** — the user previously believed something wrong and now sees why. These are high-value: they predict future stumbling blocks for related topics.
 4. **The mission shifted in response to learning** — the user discovered they cared about something different than they thought. Cross-link to MISSION.md and update it.
-5. **A coding challenge revealed a gap** — the user struggled with a concept in practice that they appeared to understand in theory. Note what was expected vs. what happened.
+5. **An exercise revealed a gap** — the user struggled with a concept in practice that they appeared to understand in theory. Note what was expected vs. what happened.
+6. **Something is still unclear at the end of a session** — record the open question in the user's words. The next session starts there after retrieval practice. Mark it superseded once it is resolved.
 
 ### What does _not_ qualify
 

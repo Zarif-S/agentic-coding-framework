@@ -153,3 +153,37 @@ Append-only. If a decision changes, add a new ADR and mark the old one `Supersed
 **Consequences**: Less to write and maintain by default, and module rules cost nothing outside their folder. Projects copied earlier still have `SYNCHRONIZATIONS.md` and concept-style files; they keep working, and `/doc-health` flags long module docs. Users who relied on `/concept-spec` must use `/module-doc`. Revisit if event-driven projects become the common case.
 
 **In one line**: Most projects are pipelines, so the default is a short system sketch with the rules that must not break; module docs and synchronizations are there when a project grows into them.
+
+### ADR-011: /teach tests understanding of AI-written code by Bloom level, and explains in text by default
+
+**Date**: 2026-12-18 · **Status**: Accepted
+
+**Context**: `/teach` assumed the learner writes code: its coding challenges set 5 to 90 minute tasks and reviewed the user's solution. A user who has the agent write their code had no exercise that fitted. Its default of building HTML explainers for new knowledge also contradicted a user-level rule to explain in text and ask before making a page.
+
+**Options considered**:
+- **Keep hand-written coding challenges**: tests production directly / doesn't fit users who don't write code by hand, so the exercises go unused
+- **Pseudocode-only exercises**: matches how such users work / never touches the real code, where translation errors (a missing detach, an off-by-one mask) live
+- **Exercises by Bloom level on the agent's code, with "create" meaning pseudocode and must-not-break rules from memory**: tests reading and judging code as well as recall / the user still has to read some code
+
+**Decision**: The third option. Time-based tiers become Bloom levels. Code exercises are explain a line, predict a change, find a planted bug, and write pseudocode from memory; propositions-table and check-the-AI exercises are added. New material is taught Socratically, explained in text by default, and an HTML page is made only after asking. Sessions open with a stated goal and close by recording what is still unclear.
+
+**Consequences**: The command no longer assumes how the user writes code; it asks once and records the answer in `MISSION.md`. Users who want hand-written challenges must ask for them. Fewer HTML pages are produced unprompted. Revisit if users report that pseudocode recall doesn't carry over to spotting bugs in real code.
+
+**In one line**: The learner may not write the code, so exercises test whether they can read, judge and reconstruct it; text comes first and pages only when asked.
+
+### ADR-012: A glossary entry counts as evidence for spaced review
+
+**Date**: 2026-12-18 · **Status**: Accepted
+
+**Context**: The `/teach` format files contradicted each other. Every glossary term had to enter `REVIEW-SCHEDULE.md`, the schedule admitted only concepts evidenced by a learning record, and learning records had to not duplicate glossary terms. A term the user understood straight away had no valid route into review.
+
+**Options considered**:
+- **Make the LR column optional**: smallest edit / rows without an LR carry no record of why they were admitted
+- **Require a learning record for every glossary term**: one evidence source / duplicates the glossary, which the learning-record rules forbid
+- **Rename the column to Evidence: an LR, or a one-line note of how the user showed understanding**: every row says why it is there, nothing is duplicated / one more thing to write per row
+
+**Decision**: The third option. The glossary's admission rule now says what counts as understanding (a correct explanation in the user's own words, or correct use in an exercise), and the term and its review row are added at the same moment.
+
+**Consequences**: Workspaces created earlier have an `LR` column; their entries remain valid as Evidence. A poor recall on a concept with no learning record now creates one. Revisit if one-line evidence notes turn out too vague to judge recall against.
+
+**In one line**: Admitting a term to the glossary already requires proof of understanding, so that proof goes in the review row instead of a duplicate learning record.

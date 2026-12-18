@@ -134,7 +134,7 @@ This gives you nine `/commands` that automate the most common framework tasks, p
 | `/doc-health` | Scans all docs for broken links, stale dates, missing sections, leftover placeholders |
 | `/polish` | Readability pass on a milestone's code (or, with `prose`, its docs and notebook text) by a fresh subagent, then checks nothing was lost |
 | `/walkthrough` | Writes `docs/code_walkthrough_m[N].md` so you can explain a milestone's code without reading it first |
-| `/teach` | Not a framework command: teaches you a topic over several sessions, keeping `MISSION.md`, `GLOSSARY.md` and learning records in the current directory. Run it in a separate folder, not your project root |
+| `/teach` | Not a framework command: teaches you a topic over several sessions, keeping `MISSION.md`, `GLOSSARY.md` and learning records in the current directory. Run it in its own folder, such as a `learning/` subfolder of your project, not the project root |
 
 Where each command fits in a project:
 
@@ -440,6 +440,6 @@ Meng, E. and Jackson, D. (2025). *What You See Is What It Does: A Structural Pat
 
 ---
 
-**Last Updated**: 2026-10-01
+**Last Updated**: 2026-12-18
 **Status**: Template v1.2 - Ready for use
 **Feedback**: [GitHub Issues](https://github.com/Zarif-S/agentic-coding-framework/issues)
