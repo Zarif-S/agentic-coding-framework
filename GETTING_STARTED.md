@@ -119,7 +119,7 @@ Describe the first thing you want to build. The skill will:
 
 ## 6. Implement
 
-For anything non-trivial, start in plan mode (Shift+Tab) or ask Claude to state its assumptions first. Work one milestone at a time: plan, approve, build, then `/check-done`, `/co-review` and `/polish`. Keep each prompt to one milestone:
+For anything non-trivial, start in plan mode (Shift+Tab) or ask Claude to state its assumptions first. Work one milestone at a time: plan, approve, build, then `/check-done`, `/polish` and `/co-review`. Keep each prompt to one milestone:
 
 > "Implement M2 from PROJECT_PLAN.md. Follow 'The system' in CLAUDE.md and any module CLAUDE.md you touch. Write tests for the rules that must not break."
 

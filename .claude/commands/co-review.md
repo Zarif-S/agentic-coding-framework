@@ -1,6 +1,6 @@
 # Co-Review
 
-Review a change with the user, who leads. The agent prepares the review material, and the user forms their own view first. Then the two go through it together, and the agent raises anything the user missed. This keeps the human reviewing, not just approving. `/code-review` has an agent hunt for bugs alone; `/polish` is a readability pass. This command is neither.
+Review a change with the user, who leads. The agent prepares the review material, and the user forms their own view first. Then the two go through it together, and the agent raises anything the user missed. This keeps the human reviewing, not just approving. `/code-review` has an agent hunt for bugs alone; `/polish` is a readability pass. This command is neither. Run it after `/polish` and its commit, so the user reviews the readable version of the code.
 
 Argument (optional): the files, commit or commit range to review. Default: uncommitted changes; if there are none, `HEAD`.
 
@@ -11,7 +11,12 @@ Argument (optional): the files, commit or commit range to review. Default: uncom
 2. **Prepare, but don't show yet** — Work out three things, and keep them back until step 4:
    - **Pseudocode** of what the change does, at the level of the method rather than the syntax. One line per step, using the project's glossary terms if it has one.
    - **Behavioural checks**: run the ones that exist (tests, the main script, logged diagnostics) and save their output. Propose a check for any must-not-break rule the change touches that nothing yet checks.
-   - **High-risk lines**: the few lines where a mistake would be silent (the code still runs, and the result is wrong). Start from the must-not-break rules; add any line that reshapes, masks, detaches, indexes or broadcasts. Aim for five or fewer.
+   - **High-risk lines**: the lines where a mistake would be silent (the code still runs, and the result is wrong) and costly. Choose them by risk and impact, not by count:
+     - start from the must-not-break rules, then add any line that reshapes, masks, detaches, indexes or broadcasts;
+     - every line on the list names the failure it could cause and what that failure would affect; a line you can't name a failure for doesn't belong;
+     - order the list by impact, worst first.
+
+     If the list is too long to review in one sitting, the change is too big to review at once: say so and suggest splitting it, rather than cutting the list.
 
    Also note your own concerns, but don't share them yet.
 
@@ -20,11 +25,11 @@ Argument (optional): the files, commit or commit range to review. Default: uncom
 4. **Walk through together**, in this order:
    - **Pseudocode**: show it next to their expectation. Point out where the two differ; a difference is either a gap in their model or a bug in the code, and you work out which together.
    - **Checks**: show what ran and the output, and what isn't covered by any check.
-   - **High-risk lines**: show each with its file and line. For each one, ask a "what if" question (for example "what happens if this mask is taken from the next step instead of this one?") before giving your reading.
+   - **High-risk lines**: show each with its file and line, the failure it could cause and its impact. For each one, ask a "what if" question (for example "what happens if this mask is taken from the next step instead of this one?") before giving your reading.
 
 5. **Your remaining concerns** — Only now raise the concerns the user didn't. For each, give the file and line and a concrete failure: an input or state that produces a wrong result.
 
-6. **Decide** — The user approves, or asks for changes. Don't edit anything during the review. If they ask for changes, list them and fix them after the review ends.
+6. **Decide** — The user approves, or asks for changes. Don't edit anything during the review. If they ask for changes, list them and fix them after the review ends, in their own commit, and run `/check-done` on the fix.
 
 7. **Record** — If the review found a bug that had reached the code, add an entry to `LESSONS_LEARNED.md`. Add its check to the list of behavioural checks, so the same bug can't get through again. If the project has a `/teach` workspace and the user's expectation missed something, mention that a learning record may be worth writing.
 
@@ -41,7 +46,7 @@ Argument (optional): the files, commit or commit range to review. Default: uncom
 
 **Checks**: [ran: name → result] · [not covered: rule]
 
-**High-risk lines reviewed**: [file:line, one line each]
+**High-risk lines reviewed**: [file:line → failure it could cause, one line each]
 
 **Raised by the agent**: [concern → file:line] or none
 

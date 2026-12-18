@@ -150,9 +150,9 @@ flowchart TD
         plan["/plan-feature"] --> approve["Agent states the plan; you approve"]
         approve --> build["Build"]
         build --> done["/check-done"]
-        done --> coreview["/co-review"]
-        coreview --> polish["/polish"]
-        polish --> walk["/walkthrough"]
+        done --> polish["/polish"]
+        polish --> coreview["/co-review"]
+        coreview --> walk["/walkthrough"]
     end
 
     subgraph anytime["As needed"]
@@ -203,7 +203,7 @@ Review it. Getting it wrong here is a five-minute fix; getting it wrong in code 
 
 **2. Work one milestone at a time**
 
-Plan, approve, build, then `/check-done`, `/co-review` and `/polish`. One milestone per session keeps each task small enough to check.
+Plan, approve, build, then `/check-done`, `/polish` and `/co-review`. One milestone per session keeps each task small enough to check.
 
 **3. Add a module CLAUDE.md when a module needs its own rules**
 
