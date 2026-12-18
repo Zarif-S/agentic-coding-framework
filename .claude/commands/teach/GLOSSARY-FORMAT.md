@@ -30,7 +30,7 @@ _Avoid_: Effort score, intensity rating
 - **Be opinionated.** When several words exist for the same concept, pick the best one and list the rest as aliases to avoid. This is how language compresses.
 - **Keep definitions tight.** One or two sentences. Define what the term IS, not what it does or how to do it.
 - **Use the glossary's own terms inside definitions.** Once a term is in the glossary, prefer it everywhere — including inside other definitions. This is what makes complex terms easier to grasp later.
-- **Group under subheadings** when natural clusters emerge (e.g. `## Descriptors`, `## Model Validation`). A flat list is fine when terms cohere.
-- **Flag ambiguities explicitly.** If a term is used loosely in the wider field, note the resolution: "In this workspace, 'model' always means a trained QSAR predictor — not a 3D molecular model."
+- **Group under subheadings** when natural clusters emerge (e.g. `## Training Variables`, `## Recovery`). A flat list is fine when terms cohere.
+- **Flag ambiguities explicitly.** If a term is used loosely in the wider field, note the resolution: "In this workspace, 'load' always means the weight on the bar, not total training volume."
 - **Revise as understanding deepens.** A definition the user wrote in week one may be wrong by week six. Update in place; do not leave stale entries.
-- **When a term is added to the glossary, also add it to REVIEW-SCHEDULE.md** so it enters the retrieval practice cycle.
+- **When a term is added to the glossary, also add it to REVIEW-SCHEDULE.md** so it enters the retrieval practice cycle. Its `Evidence` column records how the user showed they understand it.
