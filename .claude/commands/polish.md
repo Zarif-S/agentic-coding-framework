@@ -17,7 +17,7 @@ Argument (optional): the files or commit range to polish. Default: uncommitted c
 2. **Polish (subagent, fresh context)** — spawn a `general-purpose` agent with this brief, filling in the file list and protected names:
 
    > Refactor these files for readability: [files]. The author must be able to explain every line, so optimise for a reader seeing the code for the first time.
-   > Read the "Code style" rules in CLAUDE.md Conventions (and any Hard rules section) first, and follow them: plain functions and dataclasses, no new classes or abstractions, descriptive names (`i`, `n_` are fine), short functions, comments only where the *why* isn't obvious.
+   > Read the "Code style" rules in CLAUDE.md Conventions (and the must-not-break rules in "The system") first, and follow them: plain functions and dataclasses, no new classes or abstractions, descriptive names (`i`, `n_` are fine), short functions, comments only where the *why* isn't obvious.
    > Do not rename these public names: [names]. Do not edit tests, docs or other files. Do not commit.
    > Keep behaviour identical. If a readability change also changes behaviour (stricter, looser, different error), make it only if it's clearly better, and list it.
    > Finish with: (a) each change and why, one line each; (b) every behaviour change, with an input that shows it; (c) things you considered but left alone.
@@ -26,7 +26,7 @@ Argument (optional): the files or commit range to polish. Default: uncommitted c
    - Run tests and ruff. Re-run the baseline scripts and `diff` against the saved output; any difference must be explained.
    - Read the full diff (`git diff`). For each behaviour change the subagent listed, probe it with a small input, running old (`git show HEAD:<path>` into the scratchpad) and new side by side. Look for behaviour changes it did *not* list: changed conditions, dropped branches, different exception types or messages, changed defaults.
    - Check the protected names still exist with the same signatures.
-   - Check the diff against CLAUDE.md Conventions and Hard rules.
+   - Check the diff against CLAUDE.md Conventions and the must-not-break rules.
 
 4. **Report** in the format below. Then ask whether to apply your nits and commit. Commit the polish on top of the milestone commit (`Refactor <module> for readability`), and add a line to CHANGELOG.md.
 

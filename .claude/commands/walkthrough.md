@@ -6,7 +6,7 @@ Argument: the milestone (e.g. `M2`). Default: the most recent milestone marked d
 
 ## Steps
 
-1. **Read** the milestone's modules in full (see the Repo layout in CLAUDE.md for which modules belong to which milestone), their tests, and the ADRs they rely on. Skim earlier `docs/code_walkthrough_m*.md` files so you don't repeat them; link to them instead.
+1. **Read** the milestone's modules in full (the milestone's entry in PROJECT_PLAN.md and its commits show which files belong to it), their tests, and the ADRs they rely on. Skim earlier `docs/code_walkthrough_m*.md` files so you don't repeat them; link to them instead.
 
 2. **Write `docs/code_walkthrough_m[N].md`** (one file per milestone; overwrite if it exists). Plain English, short sentences, no code beyond one-line examples. Use the format below.
 
